@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>星屿严选 · 生活方式与数码好物商城</title>
+  <link rel="stylesheet" href="/css/styles.css">
+</head>
+<body>
+  <header class="navbar">
+    <div class="container navbar-inner">
+      <a href="/" class="brand" id="brandHome">
+        <span class="brand-mark">屿</span>
+        <span>星屿严选<span class="brand-sub">XINGYU SELECT</span></span>
+      </a>
+
+      <nav class="nav-links" aria-label="主导航">
+        <button class="nav-link active" data-view="shop">甄选商城</button>
+        <button class="nav-link" data-view="orders">我的订单</button>
+        <button class="nav-link" data-view="emails">邮件通知</button>
+        <button class="nav-link" data-view="profile">个人中心</button>
+        <a class="nav-link" href="/pay.html">模拟支付体验</a>
+        <a class="nav-link" href="/admin.html" id="navAdminLink">销售后台</a>
+      </nav>
+
+      <div class="nav-actions">
+        <button class="cart-btn" id="openCartBtn" type="button">
+          购物车 <span class="badge-count" id="cartBadge">0</span>
+        </button>
+        <div id="authArea" class="flex-gap"></div>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- 视图1：甄选商城 -->
+    <section id="view-shop">
+      <div class="hero">
+        <div>
+          <span class="hero-tag">2026 课程大作业 · MVC 电子商务与模拟支付系统</span>
+          <h1>克制而好用的日常器物，<br>完整顺滑的在线购物与支付体验。</h1>
+          <p>支持用户注册登录、商品检索筛选、购物车结算、独立收银台简单模拟支付、发货确认邮件通知、订单全周期追踪及管理端销售统计报表。</p>
+          <div class="hero-cta">
+            <button class="btn btn-accent btn-lg" id="heroBrowseBtn">浏览全部好物</button>
+            <a class="btn btn-outline btn-lg" href="/pay.html" style="background:rgba(255,255,255,0.14);color:#fff;border-color:rgba(255,255,255,0.35);">直达模拟支付收银台</a>
+          </div>
+        </div>
+        <div class="hero-stats">
+          <div class="hero-stat">
+            <strong>¥199</strong>
+            <span>全场满额免运费</span>
+          </div>
+          <div class="hero-stat">
+            <strong>4 种</strong>
+            <span>模拟支付方式支持</span>
+          </div>
+          <div class="hero-stat">
+            <strong>即时</strong>
+            <span>支付/发货邮件回执</span>
+          </div>
+          <div class="hero-stat">
+            <strong>MVC</strong>
+            <span>前后端分层与事务控制</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="toolbar" id="catalogAnchor">
+        <div class="cat-tabs" id="categoryTabs"></div>
+        <div class="search-controls">
+          <div class="search-box">
+            <input type="search" class="input" id="searchInput" placeholder="搜索商品名、品类或 SKU">
+            <button type="button" id="searchBtn" title="搜索">⌕</button>
+          </div>
+          <select class="select" id="sortSelect" style="width:150px;">
+            <option value="featured">综合推荐</option>
+            <option value="sales_desc">销量优先</option>
+            <option value="price_asc">价格从低到高</option>
+            <option value="price_desc">价格从高到低</option>
+            <option value="newest">最新上架</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="product-grid" id="productGrid"></div>
+    </section>
+
+    <!-- 视图2：我的订单 -->
+    <section id="view-orders" class="hidden">
+      <div class="section-title">
+        <h2>我的订单与状态历史</h2>
+        <div class="cat-tabs" id="orderStatusTabs">
+          <button class="cat-tab active" data-ostatus="all">全部订单</button>
+          <button class="cat-tab" data-ostatus="pending">待付款</button>
+          <button class="cat-tab" data-ostatus="paid">待发货</button>
+          <button class="cat-tab" data-ostatus="shipped">待收货</button>
+          <button class="cat-tab" data-ostatus="completed">已完成</button>
+          <button class="cat-tab" data-ostatus="cancelled">已取消</button>
+        </div>
+      </div>
+      <div id="ordersList"></div>
+    </section>
+
+    <!-- 视图3：邮件通知（站内模拟邮箱） -->
+    <section id="view-emails" class="hidden">
+      <div class="section-title">
+        <h2>电子邮件通知记录</h2>
+        <span class="pill pill-shipped">默认模拟发送模式（支持配置 SMTP 真实发信）</span>
+      </div>
+      <p class="text-secondary mb-2">当订单完成模拟支付或管理员执行发货操作时，系统自动向您的注册邮箱发送确认函，并在此同步留存可预览副本。</p>
+      <div id="emailsList"></div>
+    </section>
+
+    <!-- 视图4：个人中心 -->
+    <section id="view-profile" class="hidden">
+      <div class="section-title">
+        <h2>个人中心与模拟账户钱包</h2>
+      </div>
+      <div id="profileContent"></div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container">
+      <p><strong>星屿严选（Xingyu Select）</strong> · 华南理工大学《网络应用架构设计与开发》课程实验项目</p>
+      <p class="text-muted">测试顾客账号：<span class="mono">customer@xingyu.test</span> / <span class="mono">Customer123!</span> &nbsp;|&nbsp; 测试管理员：<span class="mono">admin@xingyu.test</span> / <span class="mono">Admin123!</span></p>
+    </div>
+  </footer>
+
+  <!-- 购物车侧边抽屉 -->
+  <div class="drawer-backdrop" id="cartBackdrop"></div>
+  <aside class="drawer" id="cartDrawer" aria-label="购物车">
+    <div class="drawer-header">
+      <h3 style="margin:0;">我的购物车</h3>
+      <button class="modal-close" id="closeCartBtn" type="button">×</button>
+    </div>
+    <div class="drawer-body" id="cartItemsWrap"></div>
+    <div class="drawer-footer" id="cartFooter"></div>
+  </aside>
+
+  <!-- 通用弹窗：登录 / 注册 / 商品详情 / 结算确认 / 邮件预览 -->
+  <div class="overlay" id="modalOverlay">
+    <div class="modal" id="modalBox">
+      <div class="modal-header">
+        <h3 id="modalTitle">提示</h3>
+        <button class="modal-close" id="modalCloseBtn" type="button">×</button>
+      </div>
+      <div class="modal-body" id="modalBody"></div>
+    </div>
+  </div>
+
+  <script src="/js/api.js"></script>
+  <script src="/js/store.js"></script>
+</body>
+</html>

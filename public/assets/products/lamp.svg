@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 320" width="400" height="320">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#F4F5F0"/>
+      <stop offset="100%" stop-color="#E3E8DC"/>
+    </linearGradient>
+    <radialGradient id="sh" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#000" stop-opacity="0.16"/>
+      <stop offset="100%" stop-color="#000" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="400" height="320" fill="url(#bg)"/>
+  
+      <ellipse cx="200" cy="270" rx="86" ry="13" fill="url(#sh)"/>
+      <polygon points="146,112 268,112 312,262 96,262" fill="#FFF4C4" opacity="0.48"/>
+      <rect x="122" y="254" width="130" height="14" rx="7" fill="#2F3532"/>
+      <line x1="146" y1="254" x2="126" y2="162" stroke="#3A443E" stroke-width="11" stroke-linecap="round"/>
+      <line x1="126" y1="162" x2="198" y2="96" stroke="#3A443E" stroke-width="10" stroke-linecap="round"/>
+      <circle cx="126" cy="162" r="9" fill="#C4A484"/>
+      <circle cx="198" cy="96" r="8" fill="#C4A484"/>
+      <path d="M174 96 L278 96 Q284 114 268 118 L156 118 Q154 102 174 96 Z" fill="#2D6A4F"/>
+      <line x1="166" y1="116" x2="264" y2="116" stroke="#FFF3B0" stroke-width="5" stroke-linecap="round"/>
+      <circle cx="224" cy="261" r="4" fill="#C85A32"/>
+    
+</svg>

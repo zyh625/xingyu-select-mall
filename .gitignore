@@ -1,0 +1,13 @@
+# 运行时数据库（启动 server.js 时自动创建并填充演示数据）
+data/*.db
+data/*.db-wal
+data/*.db-shm
+
+# 本地环境变量（请勿提交真实密钥/SMTP 授权码）
+.env
+
+# 依赖与系统文件
+node_modules/
+.DS_Store
+Thumbs.db
+*.log

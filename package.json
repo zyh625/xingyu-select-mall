@@ -1,0 +1,15 @@
+{
+  "name": "xingyu-ecommerce-mall",
+  "version": "1.0.0",
+  "description": "星屿严选 - 网络应用架构设计与开发课程大作业（MVC 电子商务网站与简单模拟支付系统）",
+  "main": "server.js",
+  "engines": {
+    "node": ">=22.13.0"
+  },
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node --watch server.js",
+    "reset-db": "node -e \"const fs=require('fs');const p=require('./src/config').dbPath;if(fs.existsSync(p))fs.unlinkSync(p);require('./src/db').initDb();console.log('Database reset complete.');\""
+  },
+  "license": "MIT"
+}

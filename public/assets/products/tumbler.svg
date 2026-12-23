@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 320" width="400" height="320">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#EAF1F0"/>
+      <stop offset="100%" stop-color="#D7E4E2"/>
+    </linearGradient>
+    <radialGradient id="sh" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#000" stop-opacity="0.16"/>
+      <stop offset="100%" stop-color="#000" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="400" height="320" fill="url(#bg)"/>
+  
+      <ellipse cx="200" cy="274" rx="60" ry="11" fill="url(#sh)"/>
+      <rect x="156" y="64" width="88" height="28" rx="10" fill="#2F3532"/>
+      <rect x="152" y="88" width="96" height="12" rx="4" fill="#C4A484"/>
+      <rect x="152" y="96" width="96" height="168" rx="20" fill="#2D6A4F"/>
+      <rect x="166" y="108" width="14" height="140" rx="7" fill="#52B788" opacity="0.35"/>
+      <rect x="152" y="240" width="96" height="24" rx="10" fill="#1B4332"/>
+      <text x="200" y="188" text-anchor="middle" font-family="sans-serif" font-size="13" letter-spacing="3" fill="#E8F3EC" opacity="0.9">XINGYU</text>
+    
+</svg>
