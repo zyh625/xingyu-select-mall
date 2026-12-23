@@ -34,6 +34,8 @@ const config = {
   dbPath: path.resolve(rootDir, process.env.DB_PATH || './data/mall.db'),
   sessionCookieName: 'xingyu_sid',
   sessionTtlHours: Number(process.env.SESSION_TTL_HOURS || 72),
+  cookieSecure: String(process.env.COOKIE_SECURE || 'false').toLowerCase() === 'true',
+  allowedOrigin: String(process.env.ALLOWED_ORIGIN || '').trim().replace(/\/$/, ''),
   mail: {
     mode: (process.env.MAIL_MODE || 'simulate').toLowerCase(),
     from: process.env.MAIL_FROM || 'noreply@xingyu.test',

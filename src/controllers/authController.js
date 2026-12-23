@@ -7,16 +7,18 @@ const { hashPassword, verifyPassword, randomToken, readJsonBody, sendJson, isVal
 
 function setSessionCookie(res, token) {
   const maxAge = config.sessionTtlHours * 3600;
+  const secureFlag = config.cookieSecure ? '; Secure' : '';
   res.setHeader(
     'Set-Cookie',
-    `${config.sessionCookieName}=${encodeURIComponent(token)}; HttpOnly; SameSite=Lax; Path=/; Max-Age=${maxAge}`
+    `${config.sessionCookieName}=${encodeURIComponent(token)}; HttpOnly; SameSite=Lax${secureFlag}; Path=/; Max-Age=${maxAge}`
   );
 }
 
 function clearSessionCookie(res) {
+  const secureFlag = config.cookieSecure ? '; Secure' : '';
   res.setHeader(
     'Set-Cookie',
-    `${config.sessionCookieName}=; HttpOnly; SameSite=Lax; Path=/; Max-Age=0`
+    `${config.sessionCookieName}=; HttpOnly; SameSite=Lax${secureFlag}; Path=/; Max-Age=0`
   );
 }
 

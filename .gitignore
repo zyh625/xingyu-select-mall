@@ -8,6 +8,7 @@ data/*.db-shm
 
 # 依赖与系统文件
 node_modules/
+artifacts/
 .DS_Store
 Thumbs.db
 *.log

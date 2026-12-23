@@ -129,6 +129,14 @@ const server = http.createServer(async (req, res) => {
     res.setHeader('Referrer-Policy', 'strict-origin-when-cross-origin');
 
     if (pathname.startsWith('/api/')) {
+      // 生产环境若配置 ALLOWED_ORIGIN，对写操作严格校验完整来源（含端口号），防止 CSRF
+      if (config.allowedOrigin && !['GET', 'HEAD', 'OPTIONS'].includes(req.method)) {
+        const origin = req.headers.origin;
+        if (origin && origin.replace(/\/$/, '') !== config.allowedOrigin) {
+          return sendJson(res, 403, { ok: false, message: '请求来源校验失败（Origin 不匹配）' });
+        }
+      }
+
       const matched = matchRoute(req.method, pathname);
       if (!matched) {
         return sendJson(res, 404, { ok: false, message: `接口不存在：${req.method} ${pathname}` });
